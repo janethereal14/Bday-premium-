@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <style>
+        :root { --pink: #ff85a1; --dark-pink: #d81b60; }
+        body, html { margin: 0; padding: 0; font-family: sans-serif; background: #fff0f3; scroll-behavior: smooth; text-align: center; }
+        .screen { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .hidden { display: none; }
+        
+        /* Buttons */
+        button { background: var(--dark-pink); color: white; border: none; padding: 15px 30px; border-radius: 50px; font-size: 20px; cursor: pointer; margin-top: 20px; }
+        
+        /* Gifts */
+        .gift-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 20px; max-width: 400px; }
+        .gift { background: var(--dark-pink); font-size: 50px; padding: 30px; border-radius: 20px; cursor: pointer; }
+        .video-gift { grid-column: span 2; background: #ba144d; } /* The video box is wider */
+
+        /* Pop-up Window */
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 100; }
+        img, video { max-width: 90%; max-height: 70vh; border-radius: 10px; }
+
+        /* Emoji Fall */
+        .emoji { position: fixed; top: -50px; font-size: 30px; animation: fall 4s linear forwards; }
+        @keyframes fall { to { transform: translateY(110vh); } }
+    </style>
+</head>
+<body>
+
+    <audio id="music" loop><source src="Saja_Boys_Ft_Andrew_Choi_neckwav_Danny_Chung_Kevin_Woo_SamUIL_KPop_Demon_Hunters_Cast_-_Soda_Pop_thinknews.com.ng.mp3" type="audio/mpeg"></audio>
+
+    <section id="p1" class="screen">
+        <h1>Happy Birthday!! 💖</h1>
+        <button onclick="goNext()">Click Here</button>
+    </section>
+
+    <section id="p2" class="screen hidden">
+        <h2 id="timer"></h2>
+        <p>You are amazing!</p>
+        <button onclick="goGifts()">Open Your Gifts</button>
+    </section>
+
+    <section id="p3" class="screen hidden">
+        <h2>Tap a gift!</h2>
+        <div class="gift-grid">
+            <div class="gift" onclick="show('img', 'Screenshot_2026-05-04-15-30-22-145.jpeg')">🎁</div>
+            <div class="gift" onclick="show('img', 'Screenshot_2026-05-04-15-34-31-232.jpeg')">🎁</div>
+            <div class="gift" onclick="show('img', 'Screenshot_2026-05-04-15-49-55-674.jpeg')">🎁</div>
+            <div class="gift" onclick="show('img', 'Screenshot_2026-05-04-15-51-20-647.jpeg')">🎁</div>
+            <div class="gift video-gift" onclick="show('vid', 'birthday-video.mp4')">🎬 Video Surprise</div>
+        </div>
+    </section>
+
+    <div id="popup" class="overlay hidden">
+        <div id="content"></div>
+        <button onclick="closePopup()">Close</button>
+    </div>
+
+    <script>
+        // Start Music and Timer
+        function goNext() {
+            document.getElementById('p1').classList.add('hidden');
+            document.getElementById('p2').classList.remove('hidden');
+            document.getElementById('music').play();
+            startRain();
+            startTimer();
+        }
+
+        // Show Gifts Page
+        function goGifts() {
+            document.getElementById('p2').classList.add('hidden');
+            document.getElementById('p3').classList.remove('hidden');
+        }
+
+        // TIMER: Days since 2008
+        function startTimer() {
+            const birth = new Date("August 14, 2008").getTime();
+            setInterval(() => {
+                const now = new Date().getTime();
+                const days = Math.floor((now - birth) / (1000 * 60 * 60 * 24));
+                document.getElementById('timer').innerText = days + " Days Alive";
+            }, 1000);
+        }
+
+        // SHOW PHOTO OR VIDEO
+        function show(type, fileName) {
+            const popup = document.getElementById('popup');
+            const content = document.getElementById('content');
+            popup.classList.remove('hidden');
+            
+            if(type === 'img') {
+                content.innerHTML = `<img src="${fileName}">`;
+            } else {
+                content.innerHTML = `<video controls autoplay><source src="${fileName}" type="video/mp4"></video>`;
+                document.getElementById('music').pause(); // Stop music for video
+            }
+        }
+
+        function closePopup() {
+            document.getElementById('popup').classList.add('hidden');
+            document.getElementById('music').play(); // Resume music
+        }
+
+        function startRain() {
+            setInterval(() => {
+                const e = document.createElement('div');
+                e.className = 'emoji';
+                e.innerText = "💖";
+                e.style.left = Math.random() * 100 + "vw";
+                document.body.appendChild(e);
+                setTimeout(() => e.remove(), 4000);
+            }, 300);
+        }
+    </script>
+</body>
+</html>
